@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جنون سرعت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:white;font-family:Tahoma;text-align:center}
+h1{color:#ffcc00;margin:20px}
+#game{height:65vh;min-height:390px;max-width:500px;margin:auto;background:#387b35;position:relative;overflow:hidden;border:4px solid #555}
+.road{position:absolute;left:15%;width:70%;height:100%;background:#343434}
+.line{position:absolute;left:49%;width:2%;height:100%;background:repeating-linear-gradient(to bottom,white 0 35px,transparent 35px 70px)}
+.car{position:absolute;bottom:35px;width:48px;height:80px;border-radius:12px;background:#e52d35;border:4px solid #fff;left:calc(50% - 24px);z-index:3}
+.enemy{position:absolute;top:-100px;width:45px;height:75px;border-radius:10px;background:#168cff;border:3px solid white;z-index:2}
+#info{padding:10px;font-size:18px}
+button{background:#ffcc00;color:#111;border:0;border-radius:12px;padding:13px 22px;font-size:17px;font-weight:bold;margin:8px}
+</style>
+</head>
+<body>
+<h1>🏁 جنون سرعت 🏁</h1>
+<div id="info">مسافت: <span id="distance">0</span> متر</div>
+<div id="game">
+<div class="road"></div><div class="line"></div>
+<div class="car" id="car"></div>
+<div class="enemy" id="enemy"></div>
+</div>
+<button onclick="move(-1)">⬅️ چپ</button>
+<button onclick="move(1)">راست ➡️</button>
+<br>
+<button onclick="start()">شروع مسابقه</button>
+<script>
+let x=50, distance=0, running=false, enemyY=-100;
+const car=document.getElementById('car');
+const enemy=document.getElementById('enemy');
+function move(n){
+if(!running)return;
+x=Math.max(22,Math.min(78,x+n*12));
+car.style.left=`calc(${x}% - 24px)`;
+}
+function start(){
+distance=0;enemyY=-100;x=50;running=true;
+enemy.style.background="#168cff";
+requestAnimationFrame(loop);
+}
+function loop(){
+if(!running)return;
+distance+=2;
+enemyY+=5;
+if(enemyY>innerHeight*.65){
+enemyY=-100;
+enemy.style.left=(25+Math.random()*45)+"%";
+}
+enemy.style.top=enemyY+"px";
+document.getElementById('distance').textContent=distance;
+let a=car.getBoundingClientRect(),b=enemy.getBoundingClientRect();
+if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top){
+running=false;alert("تصادف کردی! مسافت: "+distance+" متر");
+return;
+}
+if(distance>=3000){
+running=false;alert("🏆 برنده شدی! مسابقه تمام شد!");
+return;
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
